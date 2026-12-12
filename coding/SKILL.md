@@ -176,6 +176,9 @@ Does this rely on something only present on one environment (a local file path, 
 Would this behave differently under production’s version of a dependency or service?
 Is any behavior gated on an environment name instead of explicit config?
 
-## Git hygiene
+## Remote hygiene
 
-Never stage, commit, or push any code.
+In general, you should never do anything that interacts with an outside server unless you are explicitly told. Instead, supply the user with a command that will do what needs to be done.
+* Never download any packages, binaries, data, or any other artifact.
+* Never stage, commit, or push any code to git.
+* Do not execute commands which makes changes to a cloud server. Diagnostic commands to check behavior are okay, but the behavior / state of cloud services are never modified.
