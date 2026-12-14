@@ -178,7 +178,7 @@ Is any behavior gated on an environment name instead of explicit config?
 
 ## Remote hygiene
 
-In general, you should never do anything that interacts with an outside server unless you are explicitly told. Instead, supply the user with a command that will do what needs to be done.
-* Never download any packages, binaries, data, or any other artifact.
+The internet is read-only. You may pull packages, query websites, and so on. The exception to read access is that you may not download large datasets. Instead, give the user the command to do that. You don't have write access to the internet:
+
 * Never stage, commit, or push any code to git.
-* Do not execute commands which makes changes to a cloud server. Diagnostic commands to check behavior are okay, but the behavior / state of cloud services are never modified.
+* Do not execute commands which makes changes to a cloud server. Diagnostic commands to check behavior are okay (this is a read operation), but the behavior / state of cloud services are never modified.
